@@ -1,17 +1,34 @@
-# Partial Touch Blocker (Android)
+name: Build Android Debug APK
 
-Aplikasi Android untuk memblokir area sentuhan sebagian layar menggunakan `WindowManager` (`SYSTEM_ALERT_WINDOW`).
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
 
-## Cara Build Menjadi File `.apk`
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-### Opsi 1: Otomatis via GitHub Actions (Tanpa PC / Android Studio)
-1. Buat repositori baru di GitHub (bisa dari browser HP/tablet).
-2. Ekstrak file ZIP ini, lalu unggah seluruh isi foldernya ke repositori GitHub tersebut.
-3. Buka tab **Actions** di repositori GitHub -> pilih **Build Android Debug APK** -> klik **Run workflow**.
-4. Tunggu sekitar 2-3 menit hingga selesai, lalu unduh file **`PartialTouchBlocker-debug-apk`** yang berisi `app-debug.apk` siap pasang.
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-### Opsi 2: Via Android Studio (PC)
-1. Ekstrak ZIP ini dan buka foldernya di **Android Studio**.
-2. Tunggu proses Gradle Sync selesai.
-3. Pilih menu **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. File `app-debug.apk` akan muncul di `app/build/outputs/apk/debug/`.
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate Gradle Wrapper & Build APK
+        run: |
+          gradle wrapper --gradle-version 8.5
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PartialTouchBlocker-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
