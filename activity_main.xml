@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Partial Touch Blocker"
+            android:textColor="#F8FAFC"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Blokir area sentuhan sebagian layar agar tidak salah sentuh saat bermain gim atau memegang layar penuh."
+            android:textColor="#94A3B8"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvPermissionStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#1E293B"
+            android:padding="12dp"
+            android:text="Status Izin Overlay: Memeriksa..."
+            android:textColor="#FBBF24"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnGrantOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="1. Berikan Izin Display Over Other Apps" />
+
+        <Button
+            android:id="@+id/btnAddZone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#22C55E"
+            android:text="+ Tambah Zona Blokir Baru"
+            android:textColor="#052E16" />
+
+        <Button
+            android:id="@+id/btnToggleLockMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#38BDF8"
+            android:text="Kunci Posisi Zona (Aktifkan Blokir Sentuh)"
+            android:textColor="#0F172A" />
+
+        <Button
+            android:id="@+id/btnClearZones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#EF4444"
+            android:text="Hapus Semua Zona &amp; Matikan Layanan"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Transparansi Zona Blokir"
+            android:textColor="#E2E8F0"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/seekAlpha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            android:progress="45" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="#1E293B"
+            android:lineSpacingExtra="4dp"
+            android:padding="14dp"
+            android:text="Cara Pakai:
+1. Aktifkan izin Overlay di atas.
+2. Tekan '+ Tambah Zona Blokir Baru'.
+3. Geser kotak merah ke bagian tepi/sudut layar, lalu tarik titik putih di pojok kanan bawah untuk mengubah ukurannya.
+4. Tekan 'Kunci Posisi Zona' agar kotak mengunci posisi dan menyerap semua sentuhan di area tersebut."
+            android:textColor="#CBD5E1"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>
